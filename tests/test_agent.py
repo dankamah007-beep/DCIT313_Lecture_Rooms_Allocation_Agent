@@ -60,6 +60,13 @@ class Agent(unittest.TestCase):
         self.assertEqual(b.find_violations(decisions), [])
         self.assertLessEqual(score(decisions), score(agent.best_fit(sessions, rooms)))
 
+    def test_first_fit_on_sorted_rooms_equals_best_fit(self):
+        rooms = [b.Room("Large", 200), b.Room("Small", 50), b.Room("Mid", 90)]
+        sessions = [session(i, size) for i, size in enumerate([40, 45, 150, 30])]
+        by_size = sorted(rooms, key=lambda r: r.capacity)
+        self.assertEqual([d.room for d in b.first_fit(sessions, by_size)],
+                         [d.room for d in agent.best_fit(sessions, rooms)])
+
     def test_empty_input(self):
         self.assertEqual(agent.solve([], []), ([], 0))
 

@@ -31,6 +31,7 @@ Receive timetable, enrolments and room capacities -> validate input -> check con
 - Baseline: python src/baseline.py
 - Improved agent: python src/agent.py
 - Full evaluation: python src/run_evaluation.py
+- Room order check: python src/check_room_order.py (after the full evaluation)
 
 ## Reproduce the results
 Run python src/run_evaluation.py. Tables and figures are saved in results/:
@@ -38,6 +39,7 @@ Run python src/run_evaluation.py. Tables and figures are saved in results/:
 - metrics.csv: every scenario and method
 - failure_log.csv: every session left without a room, and why
 - comparison.png: chart of the summary
+- room_order_check.csv: the baseline with different room orders (from check_room_order.py)
 
 To rebuild the frozen scenarios themselves: python src/generate_data.py --scenarios
 
@@ -61,6 +63,9 @@ the agent left fewer sessions unallocated in 22 scenarios and the same number in
 and had fewer unused seats per allocated session in all 30. Most of the saving in
 seats comes from best-fit itself; backtracking adds a smaller saving and places
 more sessions when rooms are scarce.
+
+First-fit depends on the order of the rooms, so we also tried 50 random orders per
+scenario. None of the 1,500 beat the agent on either measure (see docs/baseline.md).
 
 ## Tests
 Run: pytest tests/
