@@ -1,0 +1,10 @@
+load,method,scenarios,sessions,unallocated,unallocated_percent,mean_unused_seats
+light,first_fit,10,903,5,0.55,99.46
+light,best_fit,10,903,1,0.11,22.67
+light,agent,10,903,1,0.11,20.58
+medium,first_fit,10,1493,37,2.48,100.45
+medium,best_fit,10,1493,15,1.0,39.14
+medium,agent,10,1493,9,0.6,32.33
+heavy,first_fit,10,2078,148,7.12,100.2
+heavy,best_fit,10,2078,108,5.2,56.57
+heavy,agent,10,2078,72,3.46,50.11

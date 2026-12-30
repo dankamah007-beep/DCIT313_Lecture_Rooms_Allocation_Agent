@@ -213,8 +213,9 @@ def write_allocation(decisions, path):
             ])
 
 
-def main(argv=None):
-    parser = argparse.ArgumentParser(description="First-fit room allocation baseline")
+def run(allocate, filename, description, argv=None):
+    """Command line shared by the baseline and the agent."""
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--data", default="data", help="folder with the input CSVs")
     parser.add_argument("--out", default="results", help="folder for the output CSV")
     args = parser.parse_args(argv)
@@ -225,13 +226,13 @@ def main(argv=None):
         print(f"Input problems:\n{error}", file=sys.stderr)
         return 1
 
-    decisions = first_fit(sessions, rooms)
+    decisions = allocate(sessions, rooms)
     violations = find_violations(decisions)
     if violations:
         print("Invalid allocation:\n" + "\n".join(violations), file=sys.stderr)
         return 1
 
-    output = Path(args.out) / "baseline_allocation.csv"
+    output = Path(args.out) / filename
     write_allocation(decisions, output)
     summary = summarise(decisions)
     mean = summary["mean_unused_seats"]
@@ -245,6 +246,11 @@ def main(argv=None):
             print(f"  {d.session.id} ({d.session.course}): {d.reason}")
     print(f"Saved to {output}")
     return 0
+
+
+def main(argv=None):
+    return run(first_fit, "baseline_allocation.csv",
+               "First-fit room allocation baseline", argv)
 
 
 if __name__ == "__main__":
