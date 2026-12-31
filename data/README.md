@@ -23,9 +23,33 @@ These rules are assumptions, not measurements of UG timetables.
 No outside permission is needed because no real data is used.
 
 ## Quality checks
-The program refuses to run, and lists every problem, if it finds missing columns,
-blank or duplicate IDs, capacities or enrolments that are not positive whole numbers,
-unknown course codes, or invalid times. It does not check weekly_sessions.
+
+Data validation is performed using `src/validate_data.py`.
+
+Run the validator on the main dataset:
+
+```bash
+python src/validate_data.py
+```
+
+To validate an individual evaluation scenario:
+
+```bash
+python src/validate_data.py evaluation/scenarios/light_01
+```
+
+The validator checks:
+- Required CSV files and columns.
+- Missing or blank identifiers.
+- Duplicate room names, course codes and session IDs.
+- Positive whole-number room capacities, enrolments and weekly session counts.
+- Unknown course codes in the timetable.
+- Valid weekdays and timetable times.
+- Session durations and operating hours.
+- Whether each course's recorded weekly session count matches its timetable entries.
+- Whether multiple weekly sessions for a course occur on different days.
+
+The main dataset and all 30 evaluation scenarios passed validation.
 
 ## Known limits
 Room names, courses and enrolments are invented. Results may not carry over to real
